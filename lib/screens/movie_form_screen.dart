@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import '../models/movie.dart';
 
@@ -141,7 +142,20 @@ class _MovieFormScreenState extends State<MovieFormScreen> {
             },
           ),
           const SizedBox(height: 12),
-          // NASTAVLJAMO OVDJE
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              OutlinedButton.icon(
+                onPressed: _clear,
+                icon: const Icon(Icons.clear),
+                label: const Text('Očistiti'),
+              ),
+              const SizedBox(width: 12),
+              FilledButton(onPressed: _save, child: const Text('Spremi')),
+              const SizedBox(height: 12),
+              Text(_summary),
+            ],
+          ),
         ],
       ),
     );
