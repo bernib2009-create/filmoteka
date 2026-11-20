@@ -13,6 +13,8 @@ class _MovieFormScreenState extends State<MovieFormScreen> {
   final _titleController = TextEditingController();
   final _yearController = TextEditingController();
 
+  final _yearFocus = FocusNode();
+
   final _genres = [
     'Akcija',
     'Animirani',
@@ -30,7 +32,17 @@ class _MovieFormScreenState extends State<MovieFormScreen> {
   String _summary = '';
 
   @override
+  void initState() {
+    super.initState();
+    _titleController.addListener(_refresh);
+  }
+
+  void _refresh() => setState(() {});
+
+  @override
   void dispose() {
+    _titleController.removeListener(_refresh);
+    _yearFocus.dispose();
     _titleController.dispose();
     _yearController.dispose();
     super.dispose();
@@ -63,9 +75,12 @@ class _MovieFormScreenState extends State<MovieFormScreen> {
               labelText: 'Naslov',
               border: OutlineInputBorder(),
             ),
+            textInputAction: TextInputAction.next,
+            onSubmitted: (value) => _yearFocus.requestFocus(),
           ),
           const SizedBox(height: 12),
           TextField(
+            focusNode: _yearFocus,
             controller: _yearController,
             keyboardType: TextInputType.number,
             decoration: InputDecoration(
@@ -151,7 +166,10 @@ class _MovieFormScreenState extends State<MovieFormScreen> {
                 label: const Text('Očistiti'),
               ),
               const SizedBox(width: 12),
-              FilledButton(onPressed: _save, child: const Text('Spremi')),
+              FilledButton(
+                onPressed: _titleController.text.trim().isEmpty ? null : _save,
+                child: const Text('Spremi'),
+              ),
             ],
           ),
           const SizedBox(height: 12),
