@@ -152,10 +152,10 @@ class _MovieFormScreenState extends State<MovieFormScreen> {
               ),
               const SizedBox(width: 12),
               FilledButton(onPressed: _save, child: const Text('Spremi')),
-              const SizedBox(height: 12),
-              Text(_summary),
             ],
           ),
+          const SizedBox(height: 12),
+          Text(_summary),
         ],
       ),
     );
