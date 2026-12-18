@@ -1,24 +1,24 @@
-enum MovieType { film, series }
+enum BookType { fiction, nonFiction }
 
-class Movie {
-  Movie({
+class Book {
+  Book({
     required this.id,
     required this.title,
     required this.year,
     required this.type,
     required this.genre,
     required this.rating,
-    required this.watched,
-    required this.favorite
+    required this.read,
+    required this.favorite,
   });
 
   final int id;
   final String title;
   final int year;
-  final MovieType type;
+  final BookType type;
   final String genre;
   final double rating;
 
-  bool watched;
+  bool read;
   bool favorite;
 }

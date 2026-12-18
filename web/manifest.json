@@ -1,6 +1,6 @@
 {
-    "name": "filmoteka",
-    "short_name": "filmoteka",
+    "name": "Knjižnica",
+    "short_name": "Knjižnica",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
